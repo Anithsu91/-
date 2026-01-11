@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吉哄快速早餐 | 銅板的溫度，早晨的能量</title>
+    
+    <link rel="icon" href="logo.png" type="image/png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 變數設定 --- */
+        :root {
+            --primary-green: #2e7d32; /* Logo 的深綠色 */
+            --light-green: #e8f5e9;   /* 淺綠背景 */
+            --accent-orange: #ff6f00; /* 漢堡/活力的橘色 */
+            --warm-bg: #fff8e1;       /* 米黃色 (吐司/蛋餅感) */
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --header-height: 80px;    /* 設定導覽列高度 */
+        }
+
+        /* --- 基礎重置 --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        body {
+            background-color: var(--warm-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        /* --- 導覽列 (Header) --- */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            height: var(--header-height); /* 引用變數高度 */
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none; /* 移除連結下底線 */
+            cursor: pointer;
+        }
+
+        /* --- Logo 設定 (已放大) --- */
+        .logo-img {
+            height: 65px; /* 原本是 50px，這裡放大 */
+            width: auto;
+            object-fit: contain;
+            /* 如果想要 Logo 有輕微陰影讓它更立體，可打開下面這行 */
+            /* filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); */
+        }
+
+        .brand-name {
+            font-size: 1.4rem; /* 字體也稍微放大 */
+            font-weight: 700;
+            color: var(--primary-green);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #555;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-green);
+        }
+
+        /* 手機版隱藏導覽列連結 */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .brand-name { font-size: 1.1rem; } /* 手機上字體稍微縮小以免爆版 */
+            .logo-img { height: 55px; } /* 手機上 Logo 稍微縮小適應螢幕 */
+        }
+
+        /* --- Hero Section (首頁大圖) --- */
+        .hero {
+            margin-top: var(--header-height); /* 配合導覽列高度 */
+            height: 85vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero-content {
+            background: rgba(46, 125, 50, 0.85);
+            padding: 40px;
+            border-radius: 15px;
+            border: 2px solid #fff;
+            backdrop-filter: blur(5px);
+            max-width: 90%;
+        }
+
+        .hero-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 12px 35px;
+            background-color: var(--accent-orange);
+            color: #fff;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .cta-btn:hover {
+            background-color: #e65100;
+            transform: scale(1.05);
+        }
+
+        /* --- 通用區塊 --- */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-green);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-orange);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- 招牌餐點 --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .menu-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            border-bottom: 5px solid var(--primary-green);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .menu-info {
+            padding: 25px;
+        }
+
+        .menu-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .menu-info p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* --- APP 推廣區塊 --- */
+        .app-section {
+            background-color: var(--primary-green);
+            color: #fff;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-badge {
+            background: var(--accent-orange);
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .app-icons {
+            font-size: 3rem;
+            margin: 20px 0;
+            opacity: 0.8;
+        }
+
+        /* --- 店鋪資訊 --- */
+        .info-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .info-details, .info-map {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .info-item {
+            display: flex;
+            margin-bottom: 25px;
+            align-items: flex-start;
+        }
+
+        .icon-box {
+            width: 40px;
+            height: 40px;
+            background-color: var(--light-green);
+            color: var(--primary-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .text-box h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--primary-green);
+        }
+
+        footer {
+            background-color: #1b5e20;
+            color: #cfd8dc;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#home" class="logo-area">
+                    <img src="logo.png" alt="吉哄 Logo" class="logo-img">
+                    <span class="brand-name">吉哄快速早餐</span>
+                </a>
+                <div class="nav-links">
+                    <a href="#home">首頁</a>
+                    <a href="#menu">招牌必點</a>
+                    <a href="#app">線上點餐</a>
+                    <a href="#info">店鋪資訊</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>吉哄快速早餐</h1>
+            <p>銅板的溫度，早晨的能量</p>
+            <a href="#menu" class="cta-btn">今天吃什麼？</a>
+        </div>
+    </section>
+
+    <section id="menu" class="section">
+        <div class="container">
+            <h2 class="section-title">吉哄招牌推薦</h2>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="粉漿蛋餅" class="menu-img">
+                    <div class="menu-info">
+                        <h3>粉漿蛋餅</h3>
+                        <p><strong>蛋餅皮為本店自製，與其他家不同。</strong><br>堅持古早味粉漿比例，煎至邊緣焦香酥脆，內裡軟嫩Ｑ彈，口感厚實飽滿。</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="手作肉漢堡" class="menu-img">
+                    <div class="menu-info">
+                        <h3>手作肉漢堡</h3>
+                        <p><strong>獨特比例調配。</strong><br>嚴選新鮮絞肉，每日手工拍打出筋，鎖住鮮甜肉汁，咬下一口大大滿足。</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1603064755736-29a8c0664536?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="燒肉漢堡" class="menu-img">
+                    <div class="menu-info">
+                        <h3>燒肉漢堡</h3>
+                        <p><strong>獨門秘方醃漬。</strong><br>使用獨家醬汁長時間醃漬入味，鹹甜適中的燒肉搭配清爽生菜，是學生與上班族的最愛。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="app" class="section app-section">
+        <div class="container">
+            <span class="app-badge">Coming Soon</span>
+            <h2>吉哄智慧點餐 App 開發中</h2>
+            <div class="app-icons">📱 🍔 🛵</div>
+            <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto;">
+                為了節省您的寶貴時間，我們正在開發專屬點餐 App！<br>
+                未來將提供<strong>「線上預訂、到店快取」</strong>服務，<br>
+                讓您多睡 10 分鐘，早餐依然熱騰騰。
+            </p>
+        </div>
+    </section>
+
+    <section id="info" class="section">
+        <div class="container">
+            <h2 class="section-title">店鋪資訊</h2>
+            <div class="info-wrapper">
+                <div class="info-details">
+                    <div class="info-item">
+                        <div class="icon-box">📍</div>
+                        <div class="text-box">
+                            <h4>地址</h4>
+                            <p>屏東市台糖一街21巷1號</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="icon-box">🕒</div>
+                        <div class="text-box">
+                            <h4>營業時間</h4>
+                            <p>平日：05:30 ~ 11:00</p>
+                            <p>六日：06:30 ~ 11:00</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="icon-box">📞</div>
+                        <div class="text-box">
+                            <h4>聯絡電話</h4>
+                            <p><a href="tel:087560882">08-7560882</a></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="info-map">
+                    <iframe src="https://www.google.com/maps?q=屏東市台糖一街21巷1號&output=embed" width="100%" height="300" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2024 吉哄快速早餐 Ji-Hong Breakfast. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
